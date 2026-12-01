@@ -171,6 +171,8 @@ const C = window.CONFIG;
 const PALETTE = ["#c9772b", "#2f6f5e", "#2d5f8a", "#c9a227", "#6d4a8c", "#3f8f9c", "#a2572f", "#7b8f3a"];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Nom affiché : seulement l'animal entre parenthèses (« Addax (Colombes) » → « Colombes »). La feuille et config.js gardent le nom complet.
+const affiche = nom => (String(nom).match(/\(([^)]+)\)\s*$/) || [, nom])[1].trim();
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const num = s => { const n = parseFloat(String(s).replace(",", ".")); return isNaN(n) ? 0 : n; };
 const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
@@ -298,7 +300,7 @@ function htmlPodium({ classement, couleur }) {
   return `<div class="podium">${ordre.map(p => `
     <div class="marche rang-${p.rang}">
       <div class="embleme">${embleme(p.nom, couleur)}</div>
-      <div class="nom">${esc(p.nom)}</div>
+      <div class="nom">${esc(affiche(p.nom))}</div>
       <div class="pts"><b>${fmt(p.total)}</b> pts</div>
       <div class="socle">${p.rang}</div>
     </div>`).join("")}</div>`;
@@ -312,7 +314,7 @@ function htmlClassement({ classement, couleur }) {
         : p.delta < 0 ? `<span class="ecart">▼ ${-p.delta}</span>` : "";
       return `<tr>
         <td>${p.rang}</td>
-        <td><span class="patrouille">${embleme(p.nom, couleur)}${esc(p.nom)}${ecart}</span></td>
+        <td><span class="patrouille">${embleme(p.nom, couleur)}${esc(affiche(p.nom))}${ecart}</span></td>
         <td>${fmt(p.jeu)}</td><td>${fmt(p.presence)}</td>
         <td>${fmt(p.total)}</td>
       </tr>`;
@@ -341,7 +343,7 @@ function htmlGraphique({ liste, classement, couleur }) {
     g += `<polyline points="${points}" fill="none" stroke="${couleur[p.nom]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     g += `<circle cx="${x(liste.length - 1)}" cy="${y(p.total)}" r="4.5" fill="${couleur[p.nom]}"/>`;
   }
-  const legende = classement.map(p => `<span><i style="background:${couleur[p.nom]}"></i>${esc(p.nom)}</span>`).join("");
+  const legende = classement.map(p => `<span><i style="background:${couleur[p.nom]}"></i>${esc(affiche(p.nom))}</span>`).join("");
   return `<h2>Évolution</h2><div class="fiche courbes">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution des points cumulés par patrouille">${g}</svg>
     <div class="legende">${legende}</div>
@@ -360,13 +362,13 @@ function htmlSamedis({ liste, couleur }) {
     return `<details class="fiche"${i === 0 ? " open" : ""}>
       <summary>
         <div class="jour">${jour}</div>
-        <div class="resume"><b>${esc(s.jeu || "Jeu")}${s.multiplicateur !== 1 ? ` <i class="mult">×${fmt(s.multiplicateur)}</i>` : ""}</b>${gagnants.length ? `<span>Victoire : ${esc(gagnants.join(", "))}</span>` : ""}</div>
+        <div class="resume"><b>${esc(s.jeu || "Jeu")}${s.multiplicateur !== 1 ? ` <i class="mult">×${fmt(s.multiplicateur)}</i>` : ""}</b>${gagnants.length ? `<span>Victoire : ${esc(gagnants.map(affiche).join(", "))}</span>` : ""}</div>
       </summary>
       <div class="defile"><table>
         <tr><th></th><th>Patrouille</th><th>Jeu</th><th>Prés.</th><th>Total</th></tr>
         ${lignes.map(l => `<tr>
           <td>${l.position ?? "–"}</td>
-          <td><span class="patrouille">${embleme(l.patrouille, couleur)}${esc(l.patrouille)}</span></td>
+          <td><span class="patrouille">${embleme(l.patrouille, couleur)}${esc(affiche(l.patrouille))}</span></td>
           <td>${fmt(l.jeu)}</td><td>${fmt(l.presence)}</td>
           <td>${fmt(l.total)}</td>
         </tr>`).join("")}

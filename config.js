@@ -15,7 +15,7 @@ window.CONFIG = {
   logoPied: "images/scoutisme-mondial.png",
 
   // Couleur et logo de chaque patrouille (facultatif). Le nom doit être écrit
-  // exactement comme dans le Google Sheet. Sans réglage, une couleur est attribuée
+  // exactement comme dans le Google Sheet. Le site n'affiche que le texte entre parenthèses. Sans réglage, une couleur est attribuée
   // automatiquement et un fanion est dessiné.
   // Tant que l'image d'un logo n'existe pas dans images/, le fanion est affiché à la place.
   patrouilles: {
