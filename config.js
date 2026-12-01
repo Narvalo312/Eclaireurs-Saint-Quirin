@@ -17,10 +17,14 @@ window.CONFIG = {
   // Couleur et logo de chaque patrouille (facultatif). Le nom doit être écrit
   // exactement comme dans le Google Sheet. Sans réglage, une couleur est attribuée
   // automatiquement et un fanion est dessiné.
+  // Tant que l'image d'un logo n'existe pas dans images/, le fanion est affiché à la place.
   patrouilles: {
-    //"Cobras": { couleur: "#c9772b", logo: "images/360_F_2122129890_tqKjRPWrsinfLhUULierLTT58hm6qdwQ.jpg" },
-    //"Lions": { couleur: "#c9772b", logo: "images/gettyimages-913059310-612x612.jpg" },
-    
+    "Colombes": { couleur: "#4f8fc0", logo: "images/colombes.png" },
+    "Cobras":   { couleur: "#2f7a46", logo: "images/cobras.png" },
+    "Jaguars":  { couleur: "#d4a017", logo: "images/jaguars.png" },
+    "Lions":    { couleur: "#c9772b", logo: "images/lions.png" },
+    "Cerfs":    { couleur: "#8a5a3b", logo: "images/cerfs.png" },
+    "Aïdi":     { couleur: "#6d4a8c", logo: "images/aidi.png" },
   },
 
   // Identifiant du Google Sheet : la partie entre /d/ et /edit dans son adresse.
