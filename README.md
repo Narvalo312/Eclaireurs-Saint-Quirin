@@ -54,4 +54,4 @@ python3 -m http.server 8123
 
 ## Crédits
 
-Pictos des logos de patrouille : [game-icons.net](https://game-icons.net), licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Colombe, cobra, félin et chien par Delapouite ; lion et cerf par Lorc.
+Pictos des logos de patrouille : [game-icons.net](https://game-icons.net), licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Colombe, cobra et félin par Delapouite ; lion, cerf et vipère (snake) par Lorc.

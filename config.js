@@ -24,7 +24,7 @@ window.CONFIG = {
     "Tobiano (Jaguars)": { couleur: "#d4a017", logo: "images/jaguars.png" },
     "Wapiti (Lions)": { couleur: "#c9772b", logo: "images/lions.png" },
     "Zorro (Cerfs)": { couleur: "#8a5a3b", logo: "images/cerfs.png" },
-    "Aïdi": { couleur: "#6d4a8c", logo: "images/aidi.png" },
+    "Aïdi (Vipères)": { couleur: "#6d4a8c", logo: "images/viperes.png" },
   },
 
   // Identifiant du Google Sheet : la partie entre /d/ et /edit dans son adresse.
