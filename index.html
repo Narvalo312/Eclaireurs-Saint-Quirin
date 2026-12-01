@@ -174,6 +174,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 // Nom affiché : seulement l'animal entre parenthèses (« Addax (Colombes) » → « Colombes »). La feuille et config.js gardent le nom complet.
 const affiche = nom => (String(nom).match(/\(([^)]+)\)\s*$/) || [, nom])[1].trim();
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+// Réglages config.js d'une patrouille, en tolérant les écarts d'accents, de majuscules et d'espaces
+// avec la feuille (sinon on compare juste l'animal entre parenthèses).
+const reglage = nom => {
+  const r = C.patrouilles || {}, cles = Object.keys(r);
+  const k = cles.find(k => norm(k) === norm(nom)) ?? cles.find(k => norm(affiche(k)) === norm(affiche(nom)));
+  return k === undefined ? undefined : r[k];
+};
 const num = s => { const n = parseFloat(String(s).replace(",", ".")); return isNaN(n) ? 0 : n; };
 const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
 
@@ -262,8 +269,7 @@ function rangs(totaux) {
 function calculer({ samedis, patrouilles }) {
   const liste = [...samedis].sort((a, b) => (a.date && b.date) ? a.date - b.date || a.ordre - b.ordre : a.ordre - b.ordre);
   const noms = [...patrouilles].sort((a, b) => a.localeCompare(b, "fr"));
-  const reglages = C.patrouilles || {};
-  const couleur = Object.fromEntries(noms.map((n, i) => [n, reglages[n]?.couleur || PALETTE[i % PALETTE.length]]));
+  const couleur = Object.fromEntries(noms.map((n, i) => [n, reglage(n)?.couleur || PALETTE[i % PALETTE.length]]));
 
   const stats = new Map(noms.map(n => [n, { nom: n, total: 0, jeu: 0, presence: 0, victoires: 0, cumul: [] }]));
   let avant = null;
@@ -288,7 +294,7 @@ function calculer({ samedis, patrouilles }) {
 // Logo de la patrouille s'il est réglé dans config.js, sinon un fanion à sa couleur.
 function embleme(nom, couleur) {
   const fanion = `<svg viewBox="0 0 44 48" aria-hidden="true"><rect x="5" y="2" width="3.5" height="44" rx="1.75" fill="var(--secondaire)"/><path d="M8.5 5 42 15.5 8.5 26Z" fill="${couleur[nom]}"/></svg>`;
-  const logo = C.patrouilles?.[nom]?.logo;
+  const logo = reglage(nom)?.logo;
   // Si l'image est introuvable, on remet le fanion.
   if (logo) return `<img src="${esc(logo)}" alt="" data-fanion="${esc(fanion)}" onerror="this.outerHTML = this.dataset.fanion">`;
   return fanion;
