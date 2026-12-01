@@ -19,12 +19,12 @@ window.CONFIG = {
   // automatiquement et un fanion est dessiné.
   // Tant que l'image d'un logo n'existe pas dans images/, le fanion est affiché à la place.
   patrouilles: {
-    "Colombes": { couleur: "#4f8fc0", logo: "images/colombes.png" },
-    "Cobras":   { couleur: "#2f7a46", logo: "images/cobras.png" },
-    "Jaguars":  { couleur: "#d4a017", logo: "images/jaguars.png" },
-    "Lions":    { couleur: "#c9772b", logo: "images/lions.png" },
-    "Cerfs":    { couleur: "#8a5a3b", logo: "images/cerfs.png" },
-    "Aïdi":     { couleur: "#6d4a8c", logo: "images/aidi.png" },
+    "Addax (Colombes)": { couleur: "#4f8fc0", logo: "images/colombes.png" },
+    "Kinixys (Cobras)": { couleur: "#2f7a46", logo: "images/cobras.png" },
+    "Tobiano (Jaguars)": { couleur: "#d4a017", logo: "images/jaguars.png" },
+    "Wapiti (Lions)": { couleur: "#c9772b", logo: "images/lions.png" },
+    "Zorro (Cerfs)": { couleur: "#8a5a3b", logo: "images/cerfs.png" },
+    "Aïdi": { couleur: "#6d4a8c", logo: "images/aidi.png" },
   },
 
   // Identifiant du Google Sheet : la partie entre /d/ et /edit dans son adresse.
